@@ -1,0 +1,6 @@
+# What makes a change risky here (nightshift design section 11). Unmatched is medium.
+levels:
+  critical:
+    paths: [".github/**", ".nightshift/**"]
+  low:
+    paths: ["**/*.sh", "**/*.md"]
