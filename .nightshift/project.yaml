@@ -1,1 +1,7 @@
 verify: sh test.sh
+capabilities:
+  merge_train: true
+  preview: { kind: compose-local, file: deploy/compose.yaml, entry: web, limits: { cpus: 1, memory: 256m } }
+  release: { kind: compose-local, file: deploy/compose.yaml }
+  rollback: { kind: compose-local }
+  smoke: null
