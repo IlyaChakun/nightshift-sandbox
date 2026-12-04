@@ -2,6 +2,11 @@ verify: sh test.sh
 capabilities:
   merge_train: true
   preview: { kind: compose-local, file: deploy/compose.yaml, entry: web, limits: { cpus: 1, memory: 256m } }
-  release: { kind: compose-local, file: deploy/compose.yaml }
-  rollback: { kind: compose-local }
+  release: null
+  rollback: null
   smoke: null
+# Two local environments (tenant.yaml lists them: local auto, pilot button). The deployer runs the
+# recipe's health check; a failed one returns that environment to the revision before.
+environments:
+  local: { release: { kind: compose-local, file: deploy/compose.yaml } }
+  pilot: { release: { kind: compose-local, file: deploy/compose.yaml } }
