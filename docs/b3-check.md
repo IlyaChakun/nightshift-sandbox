@@ -2,3 +2,4 @@ B3 live check, the stable worker keeps working during an upgrade check.
 B1 drain check
 MVP validation 2026-12-04 deploy check
 E7 local deploy check
+E7a first deploy card check
